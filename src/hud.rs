@@ -91,21 +91,11 @@ pub fn render_hud(
     lines.push(format!("│ SPD {:>9} {:<width$}│", format_number(speed_display), speed_label, width = W - 13));
 
     // User section (if location known).
-    if let Some((user_lat, user_lon)) = user_location {
-        let user_lat_dir = if user_lat >= 0.0 { "N" } else { "S" };
-        let user_lon_dir = if user_lon >= 0.0 { "E" } else { "W" };
+    lines.push(format!("│{:─^width$}│", "", width = W + 2));
+    lines.push(format!("│ {:^width$} │", "── Your Location ──", width = W));
+    lines.push(format!("│ {:^width$} │", "New York, NY", width = W));
 
-        lines.push(format!("│{:─^width$}│", "", width = W + 2));
-        lines.push(format!("│ {:^width$} │", "── Your Location ──", width = W));
-        lines.push(format!(
-            "│ YOU   {:>6.2}°{} {:>7.2}°{:<width$}│",
-            user_lat.abs(), user_lat_dir,
-            user_lon.abs(), user_lon_dir,
-            width = W - 22
-        ));
-
-        lines.push(format!("│ DIST    {:>width$} │", dist_str, width = W - 8));
-    }
+    lines.push(format!("│ DIST    {:>width$} │", dist_str, width = W - 8));
 
     // Camera section.
     lines.push(format!("│{:─^width$}│", "", width = W + 2));

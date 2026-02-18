@@ -197,10 +197,15 @@ fn fetch_tle(query: &SatelliteQuery) -> Result<sgp4::Elements> {
             )
         }
         SatelliteQuery::ByName(name) => {
-            format!(
-                "https://celestrak.org/NORAD/elements/gp.php?NAME={}&FORMAT=JSON",
-                urlencoding(name)
-            )
+            let clean = name.trim();
+            if clean.eq_ignore_ascii_case("international space station") || clean.eq_ignore_ascii_case("iss") {
+                 "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON".to_string()
+            } else {
+                format!(
+                    "https://celestrak.org/NORAD/elements/gp.php?NAME={}&FORMAT=JSON",
+                    urlencoding(clean)
+                )
+            }
         }
     };
 
